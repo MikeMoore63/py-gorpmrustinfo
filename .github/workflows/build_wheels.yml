@@ -17,10 +17,14 @@ jobs:
     strategy:
       matrix:
         os: [ubuntu-24.04, windows-latest, macos-15-intel, macos-latest]
-        pyver: [cp310, cp311, cp312, cp313, cp314, cp315, pp311]
+        pyver: [cp311, cp312, cp313, cp314,cp314t, cp315, cp315t, pp311]
         exclude:
           - os: windows-latest
             pyver: pp311
+          - os: windows-latest
+            pyver: cp314t
+          - os: windows-latest
+            pyver: cp315t
 
     steps:
       - uses: actions/checkout@v7

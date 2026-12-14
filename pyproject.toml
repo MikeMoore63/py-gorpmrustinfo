@@ -34,12 +34,12 @@ switch_eol_centos_repos
 if [ "${AUDITWHEEL_ARCH}" == "x86_64" ]
 then
 	mkdir -p /usr/local
-    curl https://dl.google.com/go/go1.26.6.linux-amd64.tar.gz | tar -C /usr/local -xzf -
+    curl https://dl.google.com/go/go1.27.5.linux-amd64.tar.gz | tar -C /usr/local -xzf -
 fi	
 if [ "${AUDITWHEEL_ARCH}" == "aarch64" ]
 then
 	mkdir -p /usr/local
-    curl https://dl.google.com/go/go1.26.6.linux-arm64.tar.gz | tar -C /usr/local -xzf -
+    curl https://dl.google.com/go/go1.27.5.linux-arm64.tar.gz | tar -C /usr/local -xzf -
 fi
 '''
 environment = """
@@ -48,20 +48,20 @@ PATH=$PATH:/usr/local/go/bin
 
 [tool.cibuildwheel.macos]
 before-all = '''
-brew install go@1.26
+brew install go@1.27
 '''
-environment = "PATH=/usr/local/opt/go@1.26/bin:/opt/homebrew/opt/go@1.26/bin:$PATH"
+environment = "PATH=/usr/local/opt/go@1.26/bin:/opt/homebrew/opt/go@1.27/bin:$PATH"
 
 [[tool.cibuildwheel.overrides]]
 select = "*-musllinux*"
 before-all = '''
 if [ "${AUDITWHEEL_ARCH}" == "x86_64" ]
 then
-	wget https://golang.org/dl/go1.26.6.linux-amd64.tar.gz;tar -C /usr/local -xzf go1.26.6.linux-amd64.tar.gz
+	wget https://golang.org/dl/go1.27.5.linux-amd64.tar.gz;tar -C /usr/local -xzf go1.27.5.linux-amd64.tar.gz
 fi
 if [ "${AUDITWHEEL_ARCH}" == "aarch64" ]
 then
-	wget https://golang.org/dl/go1.26.6.linux-arm64.tar.gz;tar -C /usr/local -xzf go1.26.6.linux-arm64.tar.gz
+	wget https://golang.org/dl/go1.27.5.linux-arm64.tar.gz;tar -C /usr/local -xzf go1.27.5.linux-arm64.tar.gz
 fi
 '''
 
