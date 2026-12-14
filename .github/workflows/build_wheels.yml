@@ -20,7 +20,7 @@ jobs:
         pyver: [cp311, cp312, cp313, cp314,cp314t, cp315, cp315t, pp311]
         exclude:
           - os: windows-latest
-            pyver: pp311
+            pyver: pp311, cp315t, cp314t
 
     steps:
       - uses: actions/checkout@v7
