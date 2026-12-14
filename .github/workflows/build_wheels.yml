@@ -16,7 +16,7 @@ jobs:
     runs-on: ${{ matrix.os }}
     strategy:
       matrix:
-        os: [ubuntu-24.04, windows-latest, macos-15-intel, macos-latest]
+        os: [ubuntu-24.04, windows-latest, macos-26-intel, macos-latest]
         pyver: [cp311, cp312, cp313, cp314,cp314t, cp315, cp315t, pp311]
         exclude:
           - os: windows-latest
